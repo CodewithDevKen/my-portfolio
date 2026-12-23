@@ -1,21 +1,8 @@
-import Nav from '@/components/Nav';
-import Hero from '@/components/Hero';
-import Marquee from '@/components/Marquee';
-import Work from '@/components/Work';
-import Skills from '@/components/Skills';
-import Now from '@/components/Now';
-import Footer from '@/components/Footer';
-
 export default function Home() {
   return (
-    <main>
-      <Nav />
-      <Hero />
-      <Marquee />
-      <Work />
-      <Skills />
-      <Now />
-      <Footer />
+    <main className="shell py-20">
+      <h1 className="text-4xl font-semibold tracking-tight">Kenji Mendoza</h1>
+      <p className="mt-2 text-muted">Portfolio v3 starts here.</p>
     </main>
   );
 }

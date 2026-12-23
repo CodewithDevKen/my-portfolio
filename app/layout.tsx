@@ -1,45 +1,20 @@
 import type { Metadata } from 'next';
-import { Libre_Caslon_Display, Libre_Caslon_Text, IBM_Plex_Mono } from 'next/font/google';
+import { Geist } from 'next/font/google';
 import './globals.css';
 
-const display = Libre_Caslon_Display({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const text = Libre_Caslon_Text({
-  weight: ['400'],
-  style: ['normal', 'italic'],
-  subsets: ['latin'],
-  variable: '--font-text',
-  display: 'swap',
-});
-
-const mono = IBM_Plex_Mono({
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-});
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist' });
 
 export const metadata: Metadata = {
-  title: 'Kenji Mendoza — Software Developer',
-  description:
-    'Full-stack web & mobile developer and Technical Support Engineer at Zerohash. Based in Manila.',
-  openGraph: {
-    title: 'Kenji Mendoza — Software Developer',
-    description: 'Full-stack web & mobile, built with the patience of a craftsman.',
-    type: 'website',
-  },
+  metadataBase: new URL('https://my-portfolio-zeta-six-16.vercel.app'),
+  title: 'Kenji Mendoza, Technical Support Engineer',
+  description: 'I find out why software breaks, fix it, and explain it clearly.',
+  openGraph: { type: 'website', url: '/' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`}>
-      <body className="bg-bg text-cream font-text antialiased">{children}</body>
+    <html lang="en" className={geist.variable} data-scroll-behavior="smooth">
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }
