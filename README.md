@@ -1,76 +1,37 @@
-# Kenji Mendoza — Portfolio v2
+# Kenji Mendoza Portfolio
 
-Personal portfolio site for Kenji Mendoza — Technical Support Engineer & Software Developer based in Manila. Built to feel like a workshop, not a résumé.
-
-Live at → [my-portfolio-zeta-six-16.vercel.app](https://my-portfolio-zeta-six-16.vercel.app)
-
----
+Personal portfolio site, live at [my-portfolio-zeta-six-16.vercel.app](https://my-portfolio-zeta-six-16.vercel.app).
 
 ## Stack
 
-| Layer | Tech |
-|---|---|
-| Framework | [Next.js 15](https://nextjs.org) (App Router) |
-| Language | TypeScript 5.7 |
-| UI Library | React 19 |
-| Styling | Tailwind CSS 3.4 |
-| Components | [shadcn/ui](https://ui.shadcn.com) (Badge, Card, Separator) |
-| Primitives | Radix UI (Separator, Slot) |
-| Icons | Lucide React |
-| Fonts | Libre Caslon Display · Libre Caslon Text · IBM Plex Mono (Google Fonts) |
-| Utilities | clsx · tailwind-merge · class-variance-authority |
-| Deployment | [Vercel](https://vercel.com) |
+Next.js 16 (App Router), React 19, TypeScript 5.9, Tailwind CSS 4, Geist, NumberFlow. Hosted on Vercel.
 
----
+## Getting started
 
-## Sections
-
-- **Nav** — sticky nav with live Manila clock and theme toggle
-- **Hero** — mouse-tracking spotlight, name reveal, CourtBookPH preview card
-- **Marquee** — scrolling ticker strip
-- **Work** — project cards for CourtBookPH and this portfolio, with hover effects and stack tags
-- **Skills** — instrument-dial gauges for top skills + a responsive career timeline (horizontal on desktop, vertical on mobile)
-- **Now** — live snapshot of what I'm building, reading, listening to, and drinking
-- **Footer** — contact links
-
----
-
-## Projects Featured
-
-### CourtBookPH
-Court-booking platform for the Philippines. Real-time availability, role-based access (venue owners + players), and a checkout flow built for local payment habits.
-Stack: Next.js · Supabase · NextAuth · Prisma · Tailwind · PostgreSQL
-
-### This Portfolio
-The site itself. Hand-built, dark, and classic. Live status, interactive work cards, and a skills view that is more dashboard than checklist.
-Stack: Next.js · React · TypeScript · Tailwind · Vercel
-
----
-
-## Getting Started
+Needs Node.js 20.9 or later.
 
 ```bash
 npm install
-npm run dev       # runs on :3001
+npm run dev        # http://localhost:3001
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-```bash
-npm run build     # production build
-npm run start     # serve production build
+## Structure
+
+```
+app/
+  layout.tsx       font and page metadata
+  page.tsx         puts the sections together
+  globals.css      colours, shared utilities, animations
+components/
+  sections/        Header, About, Experience, Projects, Skills
+  demos/           SignalLine, AquariumDemo, ParkingDemo (client components)
+  ui/              small shared pieces such as Button
+lib/
+  utils.ts         cn() class name helper
+public/            CV, certificates, images
 ```
 
----
-
-## Design Notes
-
-- **Dark-first** with an amber accent system (`--amber`, `--cream`, `--muted`, CSS custom properties)
-- **Three typefaces**: serif display (Libre Caslon Display), serif text (Libre Caslon Text), and monospace (IBM Plex Mono)
-- **Scroll-triggered reveals** via a lightweight `Reveal` wrapper component
-- **Mouse-tracking spotlight** in the hero using CSS `radial-gradient` and `--mx`/`--my` CSS variables
-- All content (bio, projects, skills, career, certs) lives in `lib/data.ts` — one place to update
-
----
-
-## Author
-
-**Kenji Mendoza** · [github.com/CodeWithDevKen](https://github.com/CodeWithDevKen) · [codewithkendev@gmail.com](mailto:codewithkendev@gmail.com)
+Colours are defined once in `app/globals.css` under `@theme`. TypeScript stays below 6.1 until `eslint-config-next` supports newer versions.

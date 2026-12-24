@@ -1,21 +1,21 @@
-import Nav from '@/components/Nav';
-import Hero from '@/components/Hero';
-import Marquee from '@/components/Marquee';
-import Work from '@/components/Work';
-import Skills from '@/components/Skills';
-import Now from '@/components/Now';
-import Footer from '@/components/Footer';
+import { SignalLine } from '@/components/demos/SignalLine';
+import { About } from '@/components/sections/About';
+import { Experience } from '@/components/sections/Experience';
+import { Header } from '@/components/sections/Header';
+import { Projects } from '@/components/sections/Projects';
+import { Skills } from '@/components/sections/Skills';
 
 export default function Home() {
   return (
-    <main>
-      <Nav />
-      <Hero />
-      <Marquee />
-      <Work />
-      <Skills />
-      <Now />
-      <Footer />
-    </main>
+    <>
+      <Header />
+      <SignalLine />
+      <main className="shell">
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+      </main>
+    </>
   );
 }
