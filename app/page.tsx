@@ -1,3 +1,4 @@
+import { SignalLine } from '@/components/demos/SignalLine';
 import { About } from '@/components/sections/About';
 import { Experience } from '@/components/sections/Experience';
 import { Header } from '@/components/sections/Header';
@@ -8,6 +9,7 @@ export default function Home() {
   return (
     <>
       <Header />
+      <SignalLine />
       <main className="shell">
         <About />
         <Experience />
