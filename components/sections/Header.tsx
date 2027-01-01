@@ -1,3 +1,4 @@
+import { ButtonLink } from '@/components/ui/Button';
 import { profile, sections } from '@/lib/data';
 
 export function Header() {
@@ -14,10 +15,11 @@ export function Header() {
           <p className="text-[22px] font-medium">{profile.role}</p>
           <p className="mt-1 text-xl text-muted">{profile.tagline}</p>
         </div>
-        <div className="flex gap-7">
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
           {profile.links.map((l) => (
             <a key={l.label} href={l.href} className="link-line py-2.5 font-medium">{l.label}</a>
           ))}
+          <ButtonLink href={profile.resume.href} download={profile.resume.fileName}>Download resume</ButtonLink>
         </div>
       </div>
     </header>
