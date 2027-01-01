@@ -21,7 +21,7 @@ export const jobs = [
     dates: 'Nov 2025 - Present',
     role: 'Technical Support Engineer',
     company: 'zerohash',
-    text: 'Resolve 100+ client tickets per week by email and chat, meeting SLA targets on 95% or more. Built reusable queries, Rundeck jobs and AI-assisted workflows that speed up investigations.',
+    text: 'Resolved or contributed to 1,200+ client tickets since joining zerohash, and meet SLA targets on 95% or more. Built reusable queries, Rundeck jobs and AI-assisted workflows that speed up investigations.',
     tags: ['Zendesk', 'SQL', 'Databricks', 'Postman', 'Rundeck'],
   },
   {
