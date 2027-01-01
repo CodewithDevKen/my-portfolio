@@ -7,6 +7,7 @@ export const profile = {
     { label: 'Email', href: 'mailto:codewithkendev@gmail.com' },
     { label: 'Resume', href: '/Mendoza_Kenji_CV.pdf' },
   ],
+  resume: { href: '/Mendoza_Kenji_CV.pdf', fileName: 'Kenji-Mendoza-Resume.pdf' },
 };
 
 export const sections = [
